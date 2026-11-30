@@ -3,7 +3,7 @@ new file mode 100644
 index 0000000000..854e7ec33d
 --- /dev/null
 +++ b/scripts/package-mac-desktop.ts
-@@ -0,0 +1,429 @@
+@@ -0,0 +1,430 @@
 +/**
 + * Standalone macOS x64 Desktop packager for DeepSeek Harness (DMG and ZIP).
 + * Supports unnotarized / local ad-hoc signed builds.
@@ -41,6 +41,7 @@ index 0000000000..854e7ec33d
 +  DESKTOP_PACKAGE_SET_FILE,
 +  readDesktopCorePackageSet,
 +  verifyDesktopCoreLockfile,
++  type DesktopCorePackageRecord,
 +} from '../apps/desktop/src/core-package-set.ts'
 +import { DESKTOP_HOST_PROTOCOL_VERSION } from '../apps/desktop/src/host-protocol.ts'
 +import { createHash } from 'node:crypto'
@@ -237,7 +238,7 @@ index 0000000000..854e7ec33d
 +    }
 +  }
 +
-+  const closure = selectDesktopPackageClosure(available)
++  const closure = selectDesktopPackageClosure(available, target)
 +  const records: DesktopCorePackageRecord[] = closure.map((packed) => {
 +    const name = packed.manifest.name as string
 +    const version = packed.manifest.version as string

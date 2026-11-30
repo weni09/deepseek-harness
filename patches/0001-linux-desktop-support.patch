@@ -253,7 +253,7 @@ new file mode 100644
 index 0000000000..447e74e45e
 --- /dev/null
 +++ b/scripts/package-linux-desktop.ts
-@@ -0,0 +1,421 @@
+@@ -0,0 +1,422 @@
 +/**
 + * Standalone Linux Desktop packager for DeepSeek Harness (deb and AppImage).
 + */
@@ -441,7 +441,9 @@ index 0000000000..447e74e45e
 +  }
 +}
 +
-+const selected = selectDesktopPackageClosure(available)
++// Upstream types this target as darwin/win32 only; Linux support is added by this patch.
++const packageTarget = { platform: 'linux' as const, arch: 'x64' as const } as unknown as Parameters<typeof selectDesktopPackageClosure>[1]
++const selected = selectDesktopPackageClosure(available, packageTarget)
 +rmSync(PACKAGE_SET_ROOT, { recursive: true, force: true })
 +const packageDir = join(PACKAGE_SET_ROOT, DESKTOP_PACKAGES_DIR)
 +mkdirSync(packageDir, { recursive: true })
